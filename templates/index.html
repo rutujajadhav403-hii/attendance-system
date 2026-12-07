@@ -4,7 +4,7 @@
     <title>Smart Attendance</title>
 
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
 
     <!-- CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -12,11 +12,12 @@
 
 <body>
 
-    <h1>📋 Smart Attendance</h1>
+<div class="container">
+    <h1>📋 Smart Attendance System</h1>
 
     <!-- FORM -->
-    <div class="form">
-        <input type="text" id="name" placeholder="Enter Name" required>
+    <form id="form">
+        <input type="text" id="name" placeholder="Student Name" required>
         <input type="text" id="roll" placeholder="Roll No" required>
 
         <select id="status">
@@ -24,15 +25,17 @@
             <option value="Absent">Absent</option>
         </select>
 
-        <button onclick="addAttendance()">Add Attendance</button>
-    </div>
+        <button type="submit">Add Attendance</button>
+    </form>
 
     <!-- CLEAR BUTTON -->
-    <button onclick="clearData()">🗑 New Attendance</button>
-
-    <h2>Records</h2>
+    <button onclick="clearAll()" style="margin-top: 15px; background:red;">
+        Clear All Attendance
+    </button>
 
     <!-- TABLE -->
+    <h2>Records</h2>
+
     <table>
         <thead>
             <tr>
@@ -40,14 +43,32 @@
                 <th>Roll No</th>
                 <th>Status</th>
                 <th>Date</th>
+                <th>Actions</th> <!-- 🔥 NEW -->
             </tr>
         </thead>
 
-        <tbody id="tableBody"></tbody>
+        <tbody id="data">
+            <!-- Data comes from JS -->
+        </tbody>
     </table>
+</div>
 
-    <!-- JS -->
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+<!-- JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<script>
+    // CLEAR ALL FUNCTION
+    function clearAll() {
+        if(confirm("Are you sure you want to delete all attendance?")) {
+            fetch("/clear")
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                location.reload();
+            });
+        }
+    }
+</script>
 
 </body>
 </html>

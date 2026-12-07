@@ -12,4 +12,4 @@ CREATE TABLE students (
 );
 
 -- Separate query
-SELECT * FROM students ORDER BY id DESC;
+SELECT * FROM students;
