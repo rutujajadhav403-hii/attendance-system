@@ -4,7 +4,7 @@ def get_db_connection():
     return mysql.connector.connect(
         host="localhost",
         user="root",
-        password="Div@4499",
+        password="Your_Password",
         database="attendance_db"
     );
 SELECT * FROM students;
